@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>E-Shop | Dashboard</title></head>
+<body>
+    <header>
+        <h2>E-Shop</h2>
+        <nav>
+            <a href="/">Home</a> | <a href="/cart">Cart</a> | 
+            <% if(user) { %> <span>Welcome, <%= user %></span> | <a href="/logout">Logout</a> <% } else { %> <a href="/login">Login</a> <% } %>
+        </nav>
+    </header>
+    <hr>
+    <h3>Available Products</h3>
+    <div style="display: flex; gap: 20px;">
+        <% products.forEach(p => { %>
+            <div style="border: 1px solid #000; padding: 15px;">
+                <h4><%= p.name %></h4>
+                <p>$<%= p.price %></p>
+                <a href="/product/<%= p.id %>">View Product</a>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>
